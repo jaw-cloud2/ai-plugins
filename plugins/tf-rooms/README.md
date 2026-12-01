@@ -17,6 +17,17 @@ In Claude Code:
 
 It contains no hooks, scripts, local programs or package installs. Nothing runs on your computer.
 
+## What the server's tools can do
+
+The TF Rooms server has seven tools. Five only read published information and change nothing: `find_rooms`, `list_properties`, `get_rates`, `quote_stay` and `get_reservation_link`.
+
+Two tools act, and only when you ask to book:
+
+- `start_booking` **sends an email**: it checks your stay and current availability (without holding a room) and emails a six-digit code to the address you give. It sends your name, email, phone, dates and room type to New Leaf Properties.
+- `confirm_booking` **creates a reservation request**: after you enter that code, it holds an available room and submits the reservation to New Leaf Properties staff, who confirm within 24 hours.
+
+No tool deletes or cancels anything, takes or sends a payment, publishes content or changes anyone's access. Cancelling an existing reservation happens only on tfrooms.com, not through these tools.
+
 ## What it sends and where
 
 When Claude uses a tool, it sends your dates and room type, and, only when you ask to book, the name, email, phone and notes you give for the booking request to https://tfrooms.com/mcp. Most tools only read published information. The booking tools are the exception: when you ask to book, they send the details you give to New Leaf Properties, which emails you a code; a room is held only after you enter that code, and staff confirm within 24 hours. Looking up or cancelling a reservation happens on tfrooms.com, not in chat: the connector gives the link to https://tfrooms.com/reservation.html, where the guest enters the reservation number and the last four digits of the contact phone. Cancelling there needs a six-digit code emailed to the booking address and is available more than 48 hours before the 3 PM check-in during office hours; otherwise the guest calls the property.
