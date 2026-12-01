@@ -19,14 +19,14 @@ It contains no hooks, scripts, local programs or package installs. Nothing runs 
 
 ## What the server's tools can do
 
-The TF Rooms server has seven tools. Five only read published information and change nothing: `find_rooms`, `list_properties`, `get_rates`, `quote_stay` and `get_reservation_link`.
+The TF Rooms server has seven tools. Five only read published information: `find_rooms`, `list_properties`, `get_rates`, `quote_stay` and `get_reservation_link`.
 
-Two tools act, and only when you ask to book:
+Two tools send messages and change data, and Claude uses them only when you ask to book:
 
-- `start_booking` **sends an email**: it checks your stay and current availability (without holding a room) and emails a six-digit code to the address you give. It sends your name, email, phone, dates and room type to New Leaf Properties.
-- `confirm_booking` **creates a reservation request**: after you enter that code, it holds an available room and submits the reservation to New Leaf Properties staff, who confirm within 24 hours.
+- `start_booking` **sends an email**. It checks your stay and current availability, sends your name, email, phone, dates and room type to New Leaf Properties, and emails a six-digit code to the address you give. It does not hold a room yet.
+- `confirm_booking` **changes data in New Leaf Properties' reservation system**. After you enter that code, it places a hold on an available room and creates a reservation request that staff confirm within 24 hours. Repeating it with the same code returns the same reservation.
 
-No tool deletes or cancels anything, takes or sends a payment, publishes content or changes anyone's access. Cancelling an existing reservation happens only on tfrooms.com, not through these tools.
+The server marks both of these as tools that can make changes (not read-only). Neither one takes or sends a payment.
 
 ## What it sends and where
 

@@ -1,6 +1,6 @@
 ---
 name: room-search-and-booking
-description: "Use when the person wants a motel or extended-stay room in Twin Falls, Idaho, or at High Country Motel in Bellevue, Idaho: availability for dates, nightly or weekly rates, a quote with tax, a booking request, or the page where a guest looks up or cancels a reservation. Answers come from the TF Rooms connector, which returns the business's own published information with source links."
+description: "Use when the person wants a motel or extended-stay room in Twin Falls, Idaho, or at High Country Motel in Bellevue, Idaho: availability for dates, nightly or weekly rates, a quote with tax, a booking request, or the page where a guest looks up or cancels a reservation. Answers come from the TF Rooms connector, which returns the business's own published information with source links. Two of its tools act only when the person asks to book: start_booking sends an email with a six-digit code, and confirm_booking holds a room and creates a reservation request."
 ---
 
 # TF Rooms
