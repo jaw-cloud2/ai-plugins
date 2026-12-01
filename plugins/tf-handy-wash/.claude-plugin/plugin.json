@@ -1,7 +1,7 @@
 {
   "name": "tf-handy-wash",
   "displayName": "TF Handy Wash",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live washer and dryer status, prices, machines, cycle times, hours, payment methods and problem-reporting steps for TF Handy Wash, a 24-hour laundromat in Twin Falls, Idaho.",
   "author": {
     "name": "TF Handy Wash",
