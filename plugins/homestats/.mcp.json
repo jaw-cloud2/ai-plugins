@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "homestats": {
+      "type": "http",
+      "url": "https://homestats.app/mcp"
+    }
+  }
+}

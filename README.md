@@ -11,6 +11,7 @@ One plugin per published MCP connector. Each plugin folder connects Claude to th
 | [Apprised.news](plugins/apprised-news/) | https://apprised.news/mcp |
 | [TF Rooms](plugins/tf-rooms/) | https://tfrooms.com/mcp |
 | [High Country Motel](plugins/high-country-motel/) | https://highcountrymotelid.com/mcp |
+| [HomeStats](plugins/homestats/) | https://homestats.app/mcp |
 
 Install in Claude Code:
 

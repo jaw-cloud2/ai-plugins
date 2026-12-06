@@ -1,4 +1,6 @@
-"""Generate jaw-cloud2/ai-plugins: one Claude plugin per published connector (2026-11-23)."""
+"""Generate jaw-cloud2/ai-plugins: one Claude plugin per published connector (2026-11-23; HomeStats added 2026-12-06).
+
+Optional entry keys (HomeStats): version, mcp_in_manifest, keywords, desc_tail, good, tools."""
 import json, os, sys
 
 ROOT = sys.argv[1]
@@ -94,6 +96,46 @@ P = [
        'Ski, bus, trail and price facts of other operators come with the date the page read them and the official source link. Pass both on, and say that season details should be checked with the operator.',
        'Answer in Spanish when the person writes in Spanish; the tools take language es where the site has a Spanish page.',
       ]),
+ dict(name='homestats', display='HomeStats', author='J.A. Watte', site='https://homestats.app/', url='https://homestats.app/mcp',
+      connect='https://homestats.app/connect/', privacy='https://homestats.app/privacy/#ai-assistants',
+      short='Published U.S. housing figures from HomeStats for states, metros, counties, cities and ZIP codes: home values, rents, listings, affordability, ownership costs, hazards, jobs, mortgage rates, rankings and calculators.',
+      sends='the place names or ZIP codes, topics, figure to rank by, wage amount, kWh or search words you ask about', writes=False,
+      skill='housing-figures', version='1.1.0', mcp_in_manifest=True,
+      keywords=['mcp', 'connector', 'housing', 'real estate', 'affordability', 'cost of living'],
+      desc_tail='Answers come from the HomeStats connector, which returns figures that homestats.app publishes (Zillow, Realtor.com, Census, HUD, BLS, FHFA, Freddie Mac, NAIC, Tax Foundation, FEMA and other public sources), each with its date, source and HomeStats page link.',
+      when='the person asks about U.S. housing or the cost of living in a state, metro area, county, city or ZIP code: home values and rents, homes listed for sale, affordability, property tax and insurance, energy and other living costs, hazards and crime, population, migration and jobs, mortgage rates, how states rank, a HomeStats ranking page, take-home pay, an electric bill estimate, or a HomeStats page or calculator',
+      rules=[
+       'Every answer carries the date of its figures (as_of), the HomeStats page that publishes them (source_url) and each source. Give each figure with its date and source, and give the page link so the person can check.',
+       'The figures describe an area, not one home. They are not an appraisal, a forecast beyond what the site publishes, or financial, tax or legal advice; say so when a person asks what a home is worth or whether to buy.',
+       'The tools return Zillow home value and rent indexes, Realtor.com listing figures, the FHFA index and the HomeStats score, plus income, rent, cost, hazard, jobs and national figures. Sale prices, homes sold, days on market, months of supply and sale-to-list figures are not in the tool answers; they are on the HomeStats page that each answer links, and the notes field says so. When a person asks for one of those, give that page link.',
+       'Fields ending in _pct are percent numbers (11.1 means 11.1%); money is U.S. dollars. The HomeStats score runs 0 to 100: 60 and up is buyer-friendly, 40 to 59 neutral, below 40 seller-friendly.',
+       'A place name that matches several places comes back as status "ambiguous" with the list: ask which one. "not_found" comes with a next step; pass it on.',
+       'Take-home pay and electric bill results are estimates by the site\'s published method, with the method link. Quote them as estimates.',
+       'Everything is read-only: nothing is bought, booked, sent or changed, and no account is needed. To reach HomeStats, the person opens https://homestats.app/contact/ and sends the form themselves.',
+      ],
+      good=[
+       'Lead with the figure that answers the question, its date and source, then the HomeStats page link.',
+       'Quote numbers exactly as the tool returns them. Do not estimate a figure, a date or a total the tool did not give.',
+       'If the tools do not cover the question, say so and give the connection guide, https://homestats.app/connect/, or the contact page, https://homestats.app/contact/',
+      ],
+      tools=[
+       ('list_states', 'List the states', 'Every state and DC with its slug, HomeStats score and label, the refresh date and each state page.'),
+       ('get_state_stats', 'Housing figures for one state', 'One state\'s HomeStats score and Zillow rent index (ZORI) with its date, and the state page link.'),
+       ('find_place', 'Find a place', 'The matching state, metro, county, city or ZIP code with its level, slug, state and page link; "ambiguous" with the list, or "not_found".'),
+       ('get_market_snapshot', 'Market figures for a place', 'Zillow home value and rent indexes, Realtor.com listing figures, the FHFA house price index and the HomeStats score where the place publishes them, each with its date and source, and up to 60 months of index history.'),
+       ('get_affordability', 'Affordability figures for a place', 'Median household income, renter cost burden, HUD fair market rents, Zillow indexes, the ACS median home value, occupation wages, state ranks and the national mortgage rates, with links to the page and the affordability calculator.'),
+       ('get_ownership_costs', 'Cost of owning and living, by state', 'Property tax rate, home, auto and flood insurance, electricity, natural gas, water, groceries, health premiums, childcare, internet, phone, income tax, the cost-of-living index, trade wages and typical home size, with source, vintage, rank and history.'),
+       ('get_hazards_and_safety', 'Hazards, climate and crime', 'FEMA National Risk Index ratings, NFIP flood insurance, FEMA disaster declarations, NOAA storm events, climate normals, EPA drinking-water violations and FBI crime rates.'),
+       ('get_people_and_jobs', 'People, migration and jobs', 'Population, income, ownership and vacancy (Census ACS), IRS migration flows, movers, unemployment (BLS), building permits, and occupation wages and AI exposure.'),
+       ('get_national_overview', 'National housing and mortgage figures', 'Freddie Mac 30- and 15-year mortgage rates, the 10-year Treasury yield, the Zillow national index, existing-home sales, FHFA, housing starts, delinquency, unemployment, CPI, materials costs and the national score, with up to 120 months of history.'),
+       ('compare_places', 'Compare places side by side', 'The same published figures for 2 to 5 places of one level, one row per place with its page link.'),
+       ('rank_states', 'Rank the states by one figure', 'The 50 states and DC ranked by one published figure (score, income, cost of living, insurance, rents, home values, listings, permits, unemployment, house price change or hazard risk), with value, state page, date and source.'),
+       ('get_ranking_page', 'A published ranking table', 'One of the 42 HomeStats ranking pages: title, headline figures, ranked tables with column names and the Method text; a state\'s own row on request.'),
+       ('search_site', 'Search homestats.app pages', 'Up to 10 topic and ranking pages, calculators, articles, glossary terms or FAQ answers, with title, link, section, description and date.'),
+       ('get_sources_and_freshness', 'Data sources and freshness', 'When HomeStats last refreshed its data, the period its market data runs through, the refresh schedule, coverage, every source with its link, the reuse terms, the score scale and the contact page.'),
+       ('calculate_take_home_pay', 'Take-home pay estimate', 'The site\'s take-home pay estimate for yearly wages in one state: federal income tax, Social Security and Medicare, state and local income tax and take-home pay, with the method.'),
+       ('estimate_electric_bill', 'Electric bill estimate for a ZIP code', 'The site\'s electric rate calculator for one ZIP code: the utilities, each one\'s average price per kWh (EIA-861), the monthly bill for the given use and the tariff bill where it can be computed.'),
+      ]),
 ]
 
 MIT = """MIT License
@@ -132,7 +174,7 @@ def w(path, text):
 
 
 market = {'name': 'jaw-cloud2-plugins', 'owner': {'name': 'jaw-cloud2'},
-          'metadata': {'description': 'Claude plugins for the public connectors of SJ Storage, TF Handy Wash, Jerome Handy Wash, jwatte.com, Apprised.news, TF Rooms and High Country Motel.'},
+          'metadata': {'description': 'Claude plugins for the public connectors of SJ Storage, TF Handy Wash, Jerome Handy Wash, jwatte.com, Apprised.news, TF Rooms, High Country Motel and HomeStats.'},
           'plugins': []}
 
 for p in P:
@@ -145,16 +187,24 @@ for p in P:
         'license': 'MIT',
         'privacyPolicyUrl': p['privacy'],
         'icon': '.claude-plugin/icon.png',
-        'keywords': ['mcp', 'connector'],
+        'keywords': p.get('keywords', ['mcp', 'connector']),
     }
+    if p.get('mcp_in_manifest'):
+        manifest = {**{k: v for k, v in manifest.items() if k != 'keywords'}, 'mcpServers': './.mcp.json', 'keywords': manifest['keywords']}
     w(os.path.join(d, '.claude-plugin', 'plugin.json'), json.dumps(manifest, indent=2) + '\n')
     import shutil
     shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icons', p['name'] + '.png'), os.path.join(d, '.claude-plugin', 'icon.png'))
     w(os.path.join(d, '.mcp.json'), json.dumps({'mcpServers': {p['name']: {'type': 'http', 'url': p['url']}}}, indent=2) + '\n')
     rules = '\n'.join(f'- {r}' for r in p['rules'])
+    good = '\n'.join(f'- {g}' for g in p.get('good', [
+        'Lead with the direct answer (the price, the hours, the availability, the article), then the source link.',
+        'Quote numbers exactly as the tool returns them. Do not estimate a price, tax or date the tool did not give.',
+        f"If the tools do not cover the question, say so and give the published contact page: {p['connect']}"]))
+    tools_md = ('\n## Tools\n\nEvery tool is read-only (readOnlyHint true, destructiveHint false).\n\n' +
+                '\n'.join(f'### `{n}`: {t}\n\n{d}\n' for n, t, d in p['tools'])) if p.get('tools') else ''
     w(os.path.join(d, 'skills', p['skill'], 'SKILL.md'), f"""---
 name: {p['skill']}
-description: "Use when {yq(p['when'])}. Answers come from the {yq(p['display'])} connector, which returns the business's own published information with source links."
+description: "Use when {yq(p['when'])}. {yq(p.get('desc_tail', 'Answers come from the ' + p['display'] + ' connector, which returns the business' + "'" + 's own published information with source links.'))}"
 ---
 
 # {p['display']}
@@ -167,9 +217,7 @@ Use the {p['display']} tools (MCP server `{p['name']}`, {p['url']}) to answer fr
 
 ## Good answers
 
-- Lead with the direct answer (the price, the hours, the availability, the article), then the source link.
-- Quote numbers exactly as the tool returns them. Do not estimate a price, tax or date the tool did not give.
-- If the tools do not cover the question, say so and give the published contact page: {p['connect']}
+{good}
 """)
     write_line = ('Most tools only read published information. The booking tools are the exception: '
                   'when you ask to book, they send the details you give to New Leaf Properties, which emails you a code; '
@@ -198,7 +246,7 @@ In Claude Code:
 - One skill, `{p['skill']}`, that tells Claude when to use these tools and the rules for answering (for example, quoting published prices with their source link).
 
 It contains no hooks, scripts, local programs or package installs. Nothing runs on your computer.
-
+{tools_md}
 ## What it sends and where
 
 When Claude uses a tool, it sends {p['sends']} to {p['url']}. {write_line}

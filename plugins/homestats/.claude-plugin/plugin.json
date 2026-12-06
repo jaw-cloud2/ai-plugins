@@ -1,0 +1,24 @@
+{
+  "name": "homestats",
+  "displayName": "HomeStats",
+  "version": "1.1.0",
+  "description": "Published U.S. housing figures from HomeStats for states, metros, counties, cities and ZIP codes: home values, rents, listings, affordability, ownership costs, hazards, jobs, mortgage rates, rankings and calculators.",
+  "author": {
+    "name": "J.A. Watte",
+    "url": "https://homestats.app/"
+  },
+  "homepage": "https://homestats.app/connect/",
+  "repository": "https://github.com/jaw-cloud2/ai-plugins",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://homestats.app/privacy/#ai-assistants",
+  "icon": ".claude-plugin/icon.png",
+  "mcpServers": "./.mcp.json",
+  "keywords": [
+    "mcp",
+    "connector",
+    "housing",
+    "real estate",
+    "affordability",
+    "cost of living"
+  ]
+}

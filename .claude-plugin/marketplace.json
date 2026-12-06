@@ -4,7 +4,7 @@
     "name": "jaw-cloud2"
   },
   "metadata": {
-    "description": "Claude plugins for the public connectors of SJ Storage, TF Handy Wash, Jerome Handy Wash, jwatte.com, Apprised.news, TF Rooms and High Country Motel."
+    "description": "Claude plugins for the public connectors of SJ Storage, TF Handy Wash, Jerome Handy Wash, jwatte.com, Apprised.news, TF Rooms, High Country Motel and HomeStats."
   },
   "plugins": [
     {
@@ -41,6 +41,11 @@
       "name": "high-country-motel",
       "source": "./plugins/high-country-motel",
       "description": "Rooms, rates and price estimates, ski trips to Sun Valley, crew, weekly and monthly stays, pets and policies at High Country Motel in Bellevue, Idaho."
+    },
+    {
+      "name": "homestats",
+      "source": "./plugins/homestats",
+      "description": "Published U.S. housing figures from HomeStats for states, metros, counties, cities and ZIP codes: home values, rents, listings, affordability, ownership costs, hazards, jobs, mortgage rates, rankings and calculators."
     }
   ]
 }
