@@ -1,8 +1,8 @@
 {
   "name": "tf-rooms",
   "displayName": "TF Rooms",
-  "version": "1.0.4",
-  "description": "Rooms, rates, quotes and booking requests for thirteen New Leaf properties: twelve motels and extended stays in Twin Falls, Idaho, plus High Country Motel in Bellevue. Five tools only read. Two tools send email and change data when you ask to book, and the server marks both as destructive: start_booking emails you a six-digit code and replaces an earlier unverified request at the same property if a detail changes, and confirm_booking holds a room and creates a reservation request in New Leaf Properties' system for staff confirmation. No tool takes payment.",
+  "version": "1.0.5",
+  "description": "Rooms, rates, quotes and booking requests for thirteen New Leaf properties: twelve motels and extended stays in Twin Falls, Idaho, plus High Country Motel in Bellevue. Five tools only read. Two tools send email and change data when you ask to book, and the server marks both as destructive: start_booking emails you a six-digit code and replaces and discards an earlier unverified request at the same property if a detail changes; confirm_booking holds a room, creates a reservation request in New Leaf Properties' system, emails the guest and sends a notification to New Leaf staff. No tool takes payment.",
   "author": {
     "name": "New Leaf Properties",
     "url": "https://tfrooms.com/"
