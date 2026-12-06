@@ -35,7 +35,7 @@
     {
       "name": "tf-rooms",
       "source": "./plugins/tf-rooms",
-      "description": "Rooms, rates, quotes and booking requests for thirteen New Leaf properties in Twin Falls and Bellevue, Idaho. Two tools send email and change data when you ask to book: start_booking emails a code (and replaces an earlier unverified request at the same property), and confirm_booking holds a room, creates a reservation request, emails the guest and sends a notification to staff."
+      "description": "Rooms, rates, quotes and booking requests for thirteen New Leaf properties in Twin Falls and Bellevue, Idaho. Two tools send email, change data and delete data when you ask to book: start_booking emails a code, saves the booking request for 15 minutes and discards (deletes) an earlier unverified request at the same property; confirm_booking saves a reservation record, holds a room, emails the guest, notifies staff, deletes the unverified request after five wrong codes and deletes the new reservation record if the room hold fails."
     },
     {
       "name": "high-country-motel",
